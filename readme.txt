@@ -4,7 +4,7 @@ Tags: woocommerce, event tickets, tickets, check-in, qr code
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ One-page ticket checkout (WooCommerce > Settings > Products > Bileto): the event
 * jsQR 1.4.0 (Apache-2.0, assets/vendor/jsqr.js, licence in assets/vendor/jsqr-LICENSE.txt): QR scanning in browsers without the BarcodeDetector API, loaded only on the check-in screen.
 
 == Changelog ==
+
+= 0.2.2 =
+* Changed: with "Home page opens checkout" on, the checkout page may be indexed by search engines (WooCommerce marks it noindex); order received and order pay pages stay noindex.
 
 = 0.2.1 =
 * Changed: with "Preselect a ticket" off, the one-page checkout starts with every quantity at 0 and shows "Choose your tickets to continue." instead of WooCommerce's empty-cart notice and its "Browse store" button; the last seat can be removed again.
