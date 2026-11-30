@@ -79,6 +79,7 @@ final class OnePageCheckout implements HasHooks
         }
         if (self::on('bileto_onepage_home')) {
             add_action('template_redirect', [$this, 'redirectHome']);
+            add_filter('wp_robots', [$this, 'indexCheckout'], 20);
         }
         if (self::on('bileto_onepage') && self::on('bileto_onepage_quiet_add')) {
             add_filter('wc_add_to_cart_message_html', '__return_empty_string');
@@ -206,6 +207,24 @@ final class OnePageCheckout implements HasHooks
             /* translators: %s: order total */
             'payLabel'  => self::on('bileto_checkout_pay_total') ? __('Pay %s', 'bileto') : '',
         ]);
+    }
+
+    /**
+     * The checkout is the shop's home page then, so search engines may index it;
+     * WooCommerce marks it noindex for stores where it is a step after the cart.
+     * Endpoints (order received, order pay) stay out of the index.
+     *
+     * @param array<string, bool|string> $robots
+     * @return array<string, bool|string>
+     */
+    public function indexCheckout(array $robots): array
+    {
+        if (! is_checkout() || is_wc_endpoint_url()) {
+            return $robots;
+        }
+        unset($robots['noindex'], $robots['nofollow']);
+
+        return $robots + ['index' => true, 'follow' => true];
     }
 
     public function redirectHome(): void
