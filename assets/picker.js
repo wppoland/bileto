@@ -46,11 +46,20 @@
 		return wanted.hasOwnProperty( id ) ? wanted[ id ] : cartQty( id );
 	}
 
+	var keepOne = ! window.biletoCheckout || window.biletoCheckout.preselect;
+	var empties = document.querySelectorAll( '.bileto-onepage__empty' );
+
 	function paint() {
 		var rows = document.querySelectorAll( '.bileto-picker__row' );
 		var total = 0;
 		rows.forEach( function ( row ) {
 			total += qtyOf( Number( row.dataset.product ) );
+		} );
+		// The hint replaces WooCommerce's empty-cart notice once the cart has loaded empty.
+		var empty = total === 0 && data.select( store ).hasFinishedResolution( 'getCartData' );
+		empties.forEach( function ( hint ) {
+			hint.hidden = ! empty;
+			hint.closest( '.bileto-onepage' ).classList.toggle( 'is-empty', empty );
 		} );
 		rows.forEach( function ( row ) {
 			var qty = qtyOf( Number( row.dataset.product ) );
@@ -62,8 +71,8 @@
 				count.classList.add( 'is-bumped' );
 			}
 			row.classList.toggle( 'is-selected', qty > 0 );
-			// The last seat stays: the Checkout block shows no form for an empty cart.
-			row.querySelector( '[data-step="-1"]' ).disabled = qty === 0 || total <= 1;
+			// With preselect on the last seat stays, so the form never disappears; without it the cart may go back to empty.
+			row.querySelector( '[data-step="-1"]' ).disabled = qty === 0 || ( keepOne && total <= 1 );
 			row.querySelector( '[data-step="1"]' ).disabled = qty >= Number( row.dataset.max );
 		} );
 	}
