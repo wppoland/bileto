@@ -166,7 +166,10 @@ final class OnePageCheckout implements HasHooks
         $lines  = array_filter(array_map('trim', explode("\n", self::get('bileto_onepage_note'))));
         $note   = $lines !== [] ? '<ul class="bileto-onepage__note"><li>' . implode('</li><li>', array_map('wp_kses_post', $lines)) . '</li></ul>' : '';
 
-        return '<div class="bileto-onepage bileto-onepage--' . esc_attr(self::get('bileto_onepage_layout')) . '"><aside class="bileto-onepage__offer">' . $offer . '</aside><div class="bileto-onepage__form">' . $html . $note . '</div></div>';
+        // Shown by picker.js while the cart is empty, in place of WooCommerce's "Your cart is currently empty" and its "Browse store" button.
+        $empty = '<p class="bileto-onepage__empty" role="status" hidden>' . esc_html__('Choose your tickets to continue.', 'bileto') . '</p>';
+
+        return '<div class="bileto-onepage bileto-onepage--' . esc_attr(self::get('bileto_onepage_layout')) . '"><aside class="bileto-onepage__offer">' . $offer . '</aside><div class="bileto-onepage__form">' . $empty . $html . $note . '</div></div>';
     }
 
     /**
