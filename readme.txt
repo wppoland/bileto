@@ -18,6 +18,8 @@ The B2C payments report lists every paid order of a private buyer (no NIP or EU 
 
 One-page ticket checkout (WooCommerce > Settings > Products > Bileto): the event (days, venue, a description with "Read more") and the tickets with quantity buttons sit next to the Checkout block, in two columns or above the form. An empty cart gets one seat of the cheapest ticket, and the home page can open checkout. Each checkout touch is its own switch: "2 x Regular" in the order summary, the coupon field always open, labels above fields, the order total on the pay button, the event name on order and invoice lines. The [bileto_tickets] and [bileto_event] shortcodes place the same parts anywhere.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Third-party libraries ==
 
 * chillerlan/php-qrcode (MIT): QR code generation, in vendor/.
