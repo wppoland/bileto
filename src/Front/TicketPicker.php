@@ -47,7 +47,7 @@ final class TicketPicker implements HasHooks
     {
         $atts  = shortcode_atts(['id' => '0'], is_array($atts) ? $atts : [], 'bileto_event');
         $event = absint($atts['id']) ?: EventPostType::selected();
-        if ($event === 0 || get_post_type($event) !== EventPostType::POST_TYPE) {
+        if ($event === 0 || get_post_type($event) !== EventPostType::POST_TYPE || (get_post_status($event) !== 'publish' && ! current_user_can('edit_post', $event))) {
             return '';
         }
         wp_enqueue_style('bileto', plugins_url('assets/bileto.css', \Bileto\PLUGIN_FILE), [], \Bileto\asset_version('bileto.css'));
