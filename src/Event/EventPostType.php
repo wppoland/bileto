@@ -161,7 +161,7 @@ final class EventPostType implements HasHooks
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen filter.
         $chosen = isset($_GET['event']) ? absint($_GET['event']) : 0;
-        if ($chosen > 0 && get_post_type($chosen) === self::POST_TYPE) {
+        if ($chosen > 0 && get_post_type($chosen) === self::POST_TYPE && (get_post_status($chosen) === 'publish' || current_user_can('edit_post', $chosen))) {
             return $chosen;
         }
         $today = wp_date('Y-m-d');

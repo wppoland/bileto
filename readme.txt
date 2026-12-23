@@ -4,7 +4,7 @@ Tags: woocommerce, event tickets, tickets, check-in, qr code
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ One-page ticket checkout (WooCommerce > Settings > Products > Bileto): the event
 * jsQR 1.4.0 (Apache-2.0, assets/vendor/jsqr.js, licence in assets/vendor/jsqr-LICENSE.txt): QR scanning in browsers without the BarcodeDetector API, loaded only on the check-in screen.
 
 == Changelog ==
+
+= 0.2.3 =
+* Security (low): unpublished, private or trashed events could be read on public pages by any visitor who guessed the event ID; they now show only to users who can edit them.
 
 = 0.2.2 =
 * Changed: with "Home page opens checkout" on, the checkout page may be indexed by search engines (WooCommerce marks it noindex); order received and order pay pages stay noindex.
@@ -52,3 +55,8 @@ One-page ticket checkout (WooCommerce > Settings > Products > Bileto): the event
 * Added: admin list of an event's tickets with a CSV export.
 * Added: import of ticket orders from another shop (wp bileto import).
 * Added: B2C payments report under Events > B2C payments: paid orders of private buyers in a period, refunds, the Stripe transaction and payment intent, the Stripe fee and net, PLN totals and a CSV export. Filter bileto_buyer_is_business decides who counts as a business.
+
+== Upgrade Notice ==
+
+= 0.2.3 =
+Security release. Default installs were exposed whenever a page showed the event shortcode without an ID or one-page checkout was on. Nothing beyond updating is needed.
